@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Новостной сайт</title>
+    <meta charset="utf-8">
+    <style>
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* три колонки равной ширины */
+            gap: 20px; /* расстояние между колонками */
+        }
+        .news-item {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .news-item img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Будь в курсе событий</h1>
+    <div class="news-grid">
+        {% for article in news_list %}
+            <div class="news-item">
+                {% if article.image %}
+                    <img src="{{ article.image.url }}" alt="{{ article.title }}">
+                {% endif %}
+                <h2>{{ article.title }}</h2>
+                <p>{{ article.text|truncatewords:30 }}</p>
+                <p>
+                    <strong>Теги:</strong>
+                    {% for scope in article.scopes.all %}
+                        {{ scope.tag.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <small>Опубликовано: {{ article.published_at|date:"d.m.Y H:i" }}</small>
+            </div>
+        {% empty %}
+            <p>Пока нет новостей. Зайдите в админку и добавьте пару статей.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
